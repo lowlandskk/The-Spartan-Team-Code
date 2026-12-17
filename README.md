@@ -8,7 +8,7 @@ Technologies & Tools
  - Java
  - FTC SDK
  - Android Studio
- - Git & GitHub
+ - GitHub
 
 Areas of Development
  - Mecanum Drive
