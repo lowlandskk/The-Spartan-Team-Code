@@ -1,72 +1,30 @@
-package org.firstinspires.ftc.teamcode;
+Kayke | FTC Robotics
+I'm Kayke, a robotics programmer at **The SPARTAN Team**, focused on developing software solutions for FIRST Tech Challenge robots.
 
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.util.ElapsedTime;
+About Me
+I'm interested in robotics, software development and engineering. Currently, I'm developing my programming skills through FTC projects and practical experience.
 
+Technologies & Tools
+ - Java
+ - FTC SDK
+ - Android Studio
+ - Git & GitHub
 
-@TeleOp(name = "spartankaykeTeleOp", group = "LinearOpmode")
-public class spartankaykeTeleOp extends LinearOpMode {
-   private ElapsedTime runtime = new ElapsedTime();
-   private DcMotor frontLeftDrive = null;
-   private DcMotor backLeftDrive = null;
-   private DcMotor frontRightDrive = null;
-   private DcMotor backRightDrive = null;
+Areas of Development
+ - Mecanum Drive
+ - TeleOp Programming
+ - Motor Control
+ - Encoder Systems
+ - Robot Telemetry
 
-   @Override
-   public void runOpMode() {
-       frontLeftDrive = hardwareMap.get(DcMotor.class, "frontLeftDrive");
-       backLeftDrive = hardwareMap.get(DcMotor.class, "backLeftDrive");
-       frontRightDrive = hardwareMap.get(DcMotor.class, "frontRightDrive");
-       backRightDrive = hardwareMap.get(DcMotor.class, "backRightDrive");
+Projects
+This repository contains my FTC programming projects, experiments and learning progress.
 
-       frontLeftDrive.setDirection(DcMotor.Direction.REVERSE);
-       backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
-       frontRightDrive.setDirection(DcMotor.Direction.FORWARD);
-       backRightDrive.setDirection(DcMotor.Direction.FORWARD);
+Team
+**The SPARTAN Team #31692**
 
-       telemetry.addData("Status", "Initialized");
-       telemetry.update();
-
-       waitForStart();
-       runtime.reset();
-
-       while (opModeIsActive()) {
-           double max;
-
-           double axial = -gamepad1.left_stick_y;
-           double lateral = gamepad1.left_stick_x;
-           double yaw = gamepad1.right_stick_x;
-
-           double frontLeftPower = axial + lateral + yaw;
-           double frontRightPower = axial - lateral - yaw;
-           double backLeftPower = axial - lateral + yaw;
-           double backRightPower = axial + lateral - yaw;
-
-           max = Math.max(Math.abs(frontLeftPower), Math.abs(frontRightPower));
-           max = Math.max(max, Math.abs(backLeftPower));
-           max = Math.max(max, Math.abs(backRightPower));
-
-           if (max > 1.0) {
-               frontLeftPower /= max;
-               frontRightPower /= max;
-               backLeftPower /= max;
-               backRightPower /= max;
-           }
-           frontLeftDrive.setPower(frontLeftPower);
-           frontRightDrive.setPower(frontRightPower);
-           backLeftDrive.setPower(backLeftPower);
-           backRightDrive.setPower(backRightPower);
-
-           telemetry.addData("Status", "Run Time: " + runtime.toString());
-           telemetry.addData("Front left/Right", "%4.2f, %4.2f", frontLeftPower, frontRightPower);
-           telemetry.addData("Back  left/Right", "%4.2f, %4.2f", backLeftPower, backRightPower);
-           telemetry.update();
-       }
-   }
-}
-
+Developer
+**Kayke Fontes**
 
 
 
